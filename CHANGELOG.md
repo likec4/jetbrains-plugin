@@ -4,8 +4,6 @@
 
 ## [Unreleased]
 
-## [1.3.0]
-
 ### Added
 - Bundle the LikeC4 DSL Agent Skill (`likec4-dsl`) for JetBrains AI agents (Claude/Codex/Junie) on IDEA 2026.3+ via optional content module
 
