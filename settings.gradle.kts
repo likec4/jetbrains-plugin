@@ -3,3 +3,5 @@ plugins {
 }
 
 rootProject.name = "likec4-plugin"
+
+include("skills")

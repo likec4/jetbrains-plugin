@@ -1,0 +1,11 @@
+<!-- Optional content module: loads only when intellij.mcpserver.skills is available (IDEA 2026.3+). -->
+<idea-plugin>
+    <dependencies>
+        <plugin id="likec4.plugin"/>
+        <module name="intellij.mcpserver.skills"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <mcpServer.bundledSkillsProvider implementation="likec4.plugin.skills.LikeC4BundledSkillsProvider"/>
+    </extensions>
+</idea-plugin>
