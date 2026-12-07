@@ -5,6 +5,7 @@
     <vendor url="https://likec4.dev">likec4.dev</vendor>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lsp</depends>
     <depends>org.jetbrains.plugins.textmate</depends>
 
     <extensions defaultExtensionNs="com.intellij">
@@ -19,7 +20,7 @@
         <!-- TextMate Bundle -->
         <textmate.bundleProvider implementation="likec4.plugin.textmate.LikeC4TextMateBundleProvider" />
 
-        <platform.lsp.serverSupportProvider implementation="likec4.plugin.lsp.LikeC4LspServerSupportProvider"/>
+        <platform.lsp.integrationProvider implementation="likec4.plugin.lsp.LikeC4LspIntegrationProvider"/>
         <notificationGroup id="LikeC4" displayType="STICKY_BALLOON"/>
     </extensions>
 

@@ -16,6 +16,9 @@ import com.intellij.openapi.util.Key
 import com.intellij.openapi.util.SystemInfo
 import likec4.plugin.icon.LikeC4Icons
 import java.awt.datatransfer.StringSelection
+import java.nio.file.Files
+import java.nio.file.InvalidPathException
+import java.nio.file.Path
 
 object LikeC4LanguageServerInstaller {
   private const val executableName = "npx"
@@ -42,9 +45,33 @@ object LikeC4LanguageServerInstaller {
    * not the raw IDE process environment. On macOS, IDEs launched from Dock/Finder only get the launchd
    * PATH (`/usr/bin:/bin:/usr/sbin:/sbin`), which misses Homebrew, nvm, etc. This matches the environment
    * used to start the server (`ParentEnvironmentType.CONSOLE`).
+   *
+   * Uses [PathEnvironmentVariableUtil.getPathVariableValue] instead of the scheduled-for-removal
+   * `findExecutableInPathOnAnyOS`.
    */
-  private fun isAvailable(): Boolean =
-    PathEnvironmentVariableUtil.findExecutableInPathOnAnyOS(executableName) != null
+  private fun isAvailable(): Boolean {
+    val pathValue = PathEnvironmentVariableUtil.getPathVariableValue() ?: return false
+    val candidateNames = buildList {
+      add(executableName)
+      if (SystemInfo.isWindows) {
+        for (extension in PathEnvironmentVariableUtil.getWindowsExecutableFileExtensions()) {
+          add(executableName + extension)
+        }
+      }
+    }
+    for (dir in PathEnvironmentVariableUtil.getPathDirs(pathValue)) {
+      for (name in candidateNames) {
+        try {
+          if (Files.isExecutable(Path.of(dir, name))) {
+            return true
+          }
+        } catch (_: InvalidPathException) {
+          // Ignore malformed PATH entries / names.
+        }
+      }
+    }
+    return false
+  }
 
   private fun notifyMissingServer(project: Project) {
     val notification = NotificationGroupManager.getInstance()
