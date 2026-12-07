@@ -8,6 +8,11 @@
     <depends>com.intellij.modules.lsp</depends>
     <depends>org.jetbrains.plugins.textmate</depends>
 
+    <!-- Bundled Agent Skill; loads only when intellij.mcpserver.skills is present (IDEA 2026.3+). -->
+    <content>
+        <module name="likec4.plugin.skills" loading="optional"/>
+    </content>
+
     <extensions defaultExtensionNs="com.intellij">
         <fileType
             order="first"

@@ -6,6 +6,9 @@
 
 ## [1.3.0]
 
+### Added
+- Bundle the LikeC4 DSL Agent Skill (`likec4-dsl`) for JetBrains AI agents (Claude/Codex/Junie) on IDEA 2026.3+ via optional content module
+
 ### Changed
 - Migrate to the renamed IntelliJ LSP API (`LspIntegrationProvider` / `LspClientDescriptor`) introduced in 2026.1.4, clearing Marketplace deprecated-API warnings
 - Replace scheduled-for-removal `PathEnvironmentVariableUtil.findExecutableInPathOnAnyOS` with a PATH lookup via public helpers
