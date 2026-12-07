@@ -62,7 +62,8 @@ object LikeC4LanguageServerInstaller {
     for (dir in PathEnvironmentVariableUtil.getPathDirs(pathValue)) {
       for (name in candidateNames) {
         try {
-          if (Files.isExecutable(Path.of(dir, name))) {
+          val candidate = Path.of(dir, name)
+          if (Files.isRegularFile(candidate) && Files.isExecutable(candidate)) {
             return true
           }
         } catch (_: InvalidPathException) {
