@@ -6,9 +6,9 @@ import com.intellij.injected.editor.VirtualFileWindow
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.vfs.VirtualFile
-import com.intellij.platform.lsp.api.LspServer
-import com.intellij.platform.lsp.api.LspServerManager
-import com.intellij.platform.lsp.api.LspServerManagerListener
+import com.intellij.platform.lsp.api.LspClient
+import com.intellij.platform.lsp.api.LspClientManager
+import com.intellij.platform.lsp.api.LspClientManagerListener
 import com.intellij.platform.lsp.api.LspServerState.ShutdownNormally
 import com.intellij.platform.lsp.api.LspServerState.ShutdownUnexpectedly
 import com.intellij.testFramework.ExpectedHighlightingData
@@ -26,17 +26,17 @@ fun waitUntilFileOpenedByLspServer(project: Project, vFile: VirtualFile) {
   try {
     val fileOpened = AtomicBoolean()
     val serverShutdown = AtomicBoolean()
-    LspServerManager.getInstance(project).addLspServerManagerListener(object : LspServerManagerListener {
-      override fun serverStateChanged(lspServer: LspServer) {
-        if (lspServer.state in arrayOf(ShutdownNormally, ShutdownUnexpectedly)) {
+    LspClientManager.getInstance(project).addListener(object : LspClientManagerListener {
+      override fun serverStateChanged(lspClient: LspClient) {
+        if (lspClient.state in arrayOf(ShutdownNormally, ShutdownUnexpectedly)) {
           serverShutdown.set(true)
         }
       }
 
-      override fun fileOpened(lspServer: LspServer, file: VirtualFile) {
+      override fun fileOpened(lspClient: LspClient, file: VirtualFile) {
         if (file == topLevelFile) fileOpened.set(true)
       }
-    }, disposable, sendEventsForExistingServers = true)
+    }, disposable, sendEventsForExistingClients = true)
 
     PlatformTestUtil.waitWithEventsDispatching("LSP server not initialized in 10 seconds",
                                                BooleanSupplier { fileOpened.get() || serverShutdown.get() }, 10)
@@ -58,17 +58,17 @@ fun waitForDiagnosticsFromLspServer(project: Project, vFile: VirtualFile, timeou
   try {
     val diagnosticsReceived = AtomicBoolean()
     val serverShutdown = AtomicBoolean()
-    LspServerManager.getInstance(project).addLspServerManagerListener(object : LspServerManagerListener {
-      override fun serverStateChanged(lspServer: LspServer) {
-        if (lspServer.state in arrayOf(ShutdownNormally, ShutdownUnexpectedly)) {
+    LspClientManager.getInstance(project).addListener(object : LspClientManagerListener {
+      override fun serverStateChanged(lspClient: LspClient) {
+        if (lspClient.state in arrayOf(ShutdownNormally, ShutdownUnexpectedly)) {
           serverShutdown.set(true)
         }
       }
 
-      override fun diagnosticsReceived(lspServer: LspServer, file: VirtualFile) {
+      override fun diagnosticsReceived(lspClient: LspClient, file: VirtualFile) {
         if (file == topLevelFile) diagnosticsReceived.set(true)
       }
-    }, disposable, sendEventsForExistingServers = true)
+    }, disposable, sendEventsForExistingClients = true)
 
     PlatformTestUtil.waitWithEventsDispatching("Diagnostics from server for file ${vFile.name} not received in $timeout seconds",
                                                BooleanSupplier { diagnosticsReceived.get() || serverShutdown.get() }, timeout)

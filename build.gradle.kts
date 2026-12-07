@@ -1,5 +1,6 @@
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
@@ -109,7 +110,10 @@ intellijPlatform {
 
     pluginVerification {
         ides {
-            recommended()
+            // Keep verification focused on the current target range after the 2026.1.4 LSP API rename.
+            create(IntelliJPlatformType.IntellijIdea, "2026.1.5.2")
+            create(IntelliJPlatformType.IntellijIdea, "2026.2.6")
+            create(IntelliJPlatformType.IntellijIdea, "2026.3.1")
         }
     }
 }
