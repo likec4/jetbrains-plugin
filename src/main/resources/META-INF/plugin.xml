@@ -10,7 +10,7 @@
 
     <!-- Bundled Agent Skill; loads only when intellij.mcpserver.skills is present (IDEA 2026.3+). -->
     <content>
-        <module name="likec4.plugin.skills" loading="optional"/>
+        <module name="likec4-plugin.skills" loading="optional"/>
     </content>
 
     <extensions defaultExtensionNs="com.intellij">
