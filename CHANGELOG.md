@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Align optional skills content module name with the packaged module JAR (`likec4-plugin.skills`) so 1.3.0 installs again (fixes #125)
+
 ### Added
 - Bundle the LikeC4 DSL Agent Skill (`likec4-dsl`) for JetBrains AI agents (Claude/Codex/Junie) on IDEA 2026.3+ via optional content module
 
