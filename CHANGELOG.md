@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix plugin install failure on IDEA 2026.3 (`Cannot resolve likec4.plugin.skills.xml`) by aligning the skills content-module JAR name with the declared module name, closes #125
+- Revert incorrect rename of the skills content module to `likec4-plugin.skills`, which conflicted with the composed JAR name
+
 ## [1.3.0] - 2026-12-07
 
 ### Added
