@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-18
+
 ### Fixed
 
 - Fix plugin install failure on IDEA 2026.3 (`Cannot resolve likec4.plugin.skills.xml`) by aligning the skills content-module JAR name with the declared module name, closes #125
@@ -29,7 +31,8 @@ fix: wrap npx in cmd.exe /c on Windows to fix ProcessNotCreatedException by @sc-
 
 Use standalone @likec4/lsp package for language server by @davydkov in https://github.com/likec4/jetbrains-plugin/pull/86
 
-[Unreleased]: https://github.com/likec4/jetbrains-plugin/compare/1.3.0...HEAD
+[Unreleased]: https://github.com/likec4/jetbrains-plugin/compare/1.3.1...HEAD
+[1.3.1]: https://github.com/likec4/jetbrains-plugin/compare/1.3.0...1.3.1
 [1.3.0]: https://github.com/likec4/jetbrains-plugin/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/likec4/jetbrains-plugin/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/likec4/jetbrains-plugin/commits/1.1.0
